@@ -307,32 +307,32 @@ input{font:inherit;border:1px solid var(--line);border-radius:10px;background:va
     <svg id="dogXp" class="xpsvg" viewBox="0 0 900 700" role="img" aria-label="로봇개 등각투상 분해도: 몸체 프레임, 배터리, 메인 보드, ESP32, 덮개, 다리마다 ALPHA·BETA·GAMMA 서보, 어깨 부품, 윗다리, 아랫다리, 발"></svg>
     <p class="note" style="text-align:center">앞·왼쪽·위에서 본 등각투상도입니다. 네 다리는 구조가 같아 <b>왼앞 다리(LF)만 분해</b>해 보여 줍니다. 부품에 마우스를 올리거나 아래 목록을 가리키면 해당 부품(네 다리 모두)이 강조됩니다.</p>
     <ol class="xplist" id="dogXpList">
-      <li data-part="1"><b>몸체 프레임 + 다리 받침</b> — 3D 프린트 몸체(body)와 앞뒤 다리 받침(legs holder 1·2). 앞뒤 끝에 ALPHA 서보가 들어갑니다.</li>
+      <li data-part="1"><b>몸체 프레임 + 앞뒤 끝 판</b> — 3D 프린트 몸체(body, 옆면 트러스)와 앞뒤 타원 판(legs holder 1·2). 끝 판의 베어링(8×12×2.5)이 어깨 축을 받칩니다.</li>
       <li data-part="2"><b>배터리 2×18650</b> — 몸체 아래 홀더. + 선은 기판 밖 전원 스위치를 거쳐 메인 보드 J1로 갑니다.</li>
       <li data-part="3"><b>메인 보드 50×70 mm</b> — Mini360 ×3(ESP32 5.2 V, 왼쪽·오른쪽 서보 6 V), MPU9250(I2C 21·22), INA219, 서보 헤더 12개. 자세한 배선은 아래 핀 연결 카드.</li>
       <li data-part="4"><b>ESP32 DevKit 30핀</b> — 메인 보드 가운데 헤더에 꽂습니다(안테나가 앞쪽).</li>
       <li data-part="5"><b>덮개(트러스) + 클립 ×2</b> — 맨 위에 덮고 클립으로 고정합니다. 서보 선은 케이블 타이로 정리합니다.</li>
-      <li data-part="6"><b>ALPHA 서보 ×4</b> <span class="xpchip">LF 25 · RF 16 · LH 13 · RH 4</span> — 다리 받침 안. 서보 기어로 어깨를 돌려 다리를 <b>안쪽·바깥쪽</b>으로 벌립니다.</li>
-      <li data-part="7"><b>어깨 부품 ×4</b> — shoulder part 1·2 + 서보 기어 + 베어링(8×12×2.5). ALPHA가 돌리고, BETA 서보를 품습니다.</li>
+      <li data-part="6"><b>ALPHA 서보 + 서보 기어 ×4</b> <span class="xpchip">LF 25 · RF 16 · LH 13 · RH 4</span> — 몸체 안, 축이 앞뒤 방향. 서보 기어가 어깨 톱니를 돌려 다리를 <b>안쪽·바깥쪽</b>으로 벌립니다.</li>
+      <li data-part="7"><b>어깨 부품 ×4</b> — shoulder part 1·2: 톱니(ALPHA 서보 기어와 맞물림) + BETA 서보를 품는 C자 브래킷. 베어링으로 끝 판에 끼웁니다.</li>
       <li data-part="8"><b>BETA 서보 ×4</b> <span class="xpchip">LF 26 · RF 18 · LH 12 · RH 2</span> — 어깨에 달려 윗다리를 <b>앞뒤</b>로 흔듭니다.</li>
-      <li data-part="9"><b>윗다리 ×4</b> — leg top(좌우 대칭 2쌍). BETA 혼에 끼우고, 무릎 쪽에 GAMMA 서보를 답니다.</li>
-      <li data-part="10"><b>GAMMA 서보 ×4</b> <span class="xpchip">LF 27 · RF 17 · LH 14 · RH 15</span> — 무릎. 윗다리와 아랫다리 사이 각도를 바꿉니다(무릎은 뒤로 굽음).</li>
-      <li data-part="11"><b>아랫다리 ×4</b> — leg bottom(좌우 대칭 2쌍). GAMMA 혼에 끼웁니다.</li>
+      <li data-part="9"><b>윗다리 ×4</b> — leg top(좌우 대칭 2쌍), 가운데가 꺾인 판. 양 끝 구멍에 BETA 혼과 GAMMA 혼을 붙입니다.</li>
+      <li data-part="10"><b>GAMMA 서보 ×4</b> <span class="xpchip">LF 27 · RF 17 · LH 14 · RH 15</span> — 무릎. 아랫다리 위쪽 칸에 들어가 윗다리와 아랫다리 사이 각도를 바꿉니다(무릎은 뒤로 굽음).</li>
+      <li data-part="11"><b>아랫다리 ×4</b> — leg bottom(좌우 대칭 2쌍), 트러스 구조. 위쪽 칸에 GAMMA 서보를 넣고 서보 선을 구멍으로 뺍니다.</li>
       <li data-part="12"><b>발 신발 ×4</b> — 유연한 필라멘트로 출력(선택). 미끄럼을 줄입니다.</li>
     </ol>
     <details class="xpsteps">
       <summary>조립 순서 요약</summary>
       <ol>
         <li>서보 12개를 모두 중립(90°)에 맞춘다. 보정용 출력물(CALIBRATION_LEG·SERVO-10deg)을 쓰면 편하다.</li>
-        <li>다리 받침에 ALPHA 서보와 서보 기어를 넣고 몸체 앞뒤에 붙인다.</li>
-        <li>어깨 부품에 BETA 서보를 넣고 베어링으로 다리 받침에 끼운다(기어가 맞물리게).</li>
-        <li>윗다리를 BETA 혼에, GAMMA 서보를 윗다리 무릎 쪽에, 아랫다리를 GAMMA 혼에 끼운다. 발 신발을 씌운다.</li>
+        <li>몸체 안에 ALPHA 서보를 넣고 서보 기어(혼을 잘라 끼움)를 단다. 앞뒤 끝 판에 베어링을 끼운다.</li>
+        <li>어깨 부품에 BETA 서보를 넣고 베어링으로 끝 판에 끼운다(어깨 톱니와 서보 기어가 맞물리게).</li>
+        <li>짧은 서보 혼을 윗다리에 붙이고, GAMMA 서보를 아랫다리 칸에 넣는다. 윗다리를 BETA 혼과 GAMMA 혼에 끼우고 발 신발을 씌운다.</li>
         <li>배터리 홀더를 몸체 아래에, 메인 보드를 몸체 위에 달고 ESP32를 꽂는다.</li>
         <li>서보 선 12개를 다리별 헤더(ALPHA·BETA·GAMMA)에 꽂고 케이블 타이로 정리한 뒤 덮개를 클립으로 고정한다.</li>
         <li>전원은 서보 전원 OFF 상태로 먼저 켜서 중립 자세를 확인한 다음 서보 전원을 넣는다.</li>
       </ol>
     </details>
-    <p class="note">참고: SovGVD esp32-small-robot-dog(Thingiverse 4822059) 부품 목록과 <code>modeling/</code> 사진. 그림은 이 로봇 구성(메인 보드·ESP32 30핀)에 맞춰 새로 그린 개념도이며 다리 길이(윗다리 51.9 mm, 아랫다리 50 mm)·어깨 간격은 관절 모형과 같은 값, 나머지 크기는 실측이 아닙니다.</p>
+    <p class="note">참고: SovGVD esp32-small-robot-dog(Thingiverse 4822059) 부품 목록, Instructables "ESP32 Small Robot Dog" 조립 사진, <code>modeling/</code> 사진. 그림은 이 로봇 구성(메인 보드·ESP32 30핀)에 맞춰 새로 그린 개념도이며 다리 길이(윗다리 51.9 mm, 아랫다리 50 mm)·어깨 간격은 관절 모형과 같은 값, 나머지 크기는 실측이 아닙니다.</p>
   </section>
 
   <section class="card" id="pinCard">
@@ -1890,6 +1890,7 @@ input{font:inherit;border:1px solid var(--line);border-radius:10px;background:va
 <script>
 // 하드웨어 구조(분해도) 카드. 부품을 mm 단위 3D 상자·원통·막대로 정의하고 등각 투영해 SVG로 그린다.
 // 좌표: x = 앞(머리 쪽), y = 로봇 왼쪽, z = 위(바닥 0). 보이는 면은 앞(+x)·왼쪽(+y)·위(+z).
+// 형태는 modeling/ 사진과 Instructables "ESP32 Small Robot Dog"(SovGVD) 사진을 참고했다.
 // 다리 길이·어깨 위치는 관절 모형(GEO: L2 51.9, L3 50, 어깨 x ±70.5 · y ±40)과 같고, 중립 자세 90/45/90으로 그린다.
 // 형태 참고: modeling/ 사진과 부품 목록(SovGVD esp32-small-robot-dog). 위 주 스크립트와 독립(실패해도 다른 기능에 영향 없음).
 (function () {
@@ -1944,24 +1945,42 @@ input{font:inherit;border:1px solid var(--line);border-radius:10px;background:va
       band(function (t, e) { return [e ? X[1] : X[0], cy + r * Math.cos(t), cz + r * Math.sin(t)]; }, col);
       poly(ring(function (rr, t) { return [X[1], cy + rr * Math.cos(t), cz + rr * Math.sin(t)]; }, r), shade(col, .9), EDGE);
     }
-    // 다리 막대(x-z 평면, 두께는 y): 두 점 사이를 끝이 둥근 판으로
-    function link(x1, z1, x2, z2, w, ya, yb, col) {
-      var Y = srt(ya, yb), dx = x2 - x1, dz = z2 - z1, L = Math.hypot(dx, dz), ux = dx / L, uz = dz / L, nx = -uz, nz = ux, r = w / 2;
-      function outline(y) {
-        var o = [], i, t, base = Math.atan2(nz, nx);
-        for (i = 0; i <= 8; i++) { t = base + Math.PI * i / 8; o.push([x2 + r * Math.cos(t), y, z2 + r * Math.sin(t)]); }
-        for (i = 0; i <= 8; i++) { t = base + Math.PI + Math.PI * i / 8; o.push([x1 + r * Math.cos(t), y, z1 + r * Math.sin(t)]); }
-        return o;
+    // 기둥(prism): 2D 윤곽을 한 축으로 밀어낸 입체. 옆면은 화면 쪽(법선·(1,1,1) > 0)만, 앞면은 큰 좌표 쪽
+    function area(o) { var a = 0; for (var i = 0; i < o.length; i++) { var j = (i + 1) % o.length; a += o[i][0] * o[j][1] - o[j][0] * o[i][1]; } return a; }
+    function prisms(list, axis, a0, a1, col, holes) {   // axis "y": 윤곽 [x,z] / "x": 윤곽 [y,z]
+      var A = srt(a0, a1);
+      function pt(p, a) { return axis === "y" ? [p[0], a, p[1]] : [a, p[0], p[1]]; }
+      list.forEach(function (o) {
+        var s = area(o) > 0 ? 1 : -1;
+        for (var i = 0; i < o.length; i++) {
+          var b = o[(i + 1) % o.length], a = o[i], n0 = s * (b[1] - a[1]), n1 = -s * (b[0] - a[0]), L = Math.hypot(n0, n1);
+          if (L < 1e-9 || n0 + n1 <= 0) continue;
+          var c = shade(col, .6 + .3 * Math.max(0, n1 / L));
+          poly([pt(a, A[0]), pt(b, A[0]), pt(b, A[1]), pt(a, A[1])], c, 'stroke="' + c + '" stroke-width=".4"');
+        }
+      });
+      list.forEach(function (o) { poly(o.map(function (p) { return pt(p, A[1]); }), shade(col, axis === "y" ? .95 : .82), EDGE); });
+      (holes || []).forEach(function (o) { poly(o.map(function (p) { return pt(p, A[1] + .05); }), shade(col, .45)); });
+    }
+    function circ(c0, c1, r, n) { var o = []; n = n || 18; for (var i = 0; i < n; i++) { var t = 2 * Math.PI * i / n; o.push([c0 + r * Math.cos(t), c1 + r * Math.sin(t)]); } return o; }
+    function gearO(c0, c1, r, teeth, from, to) {       // 톱니 윤곽(from~to 각도 범위에만 톱니)
+      var o = [], n = teeth * 4;
+      for (var i = 0; i < n; i++) {
+        var t = 2 * Math.PI * i / n, d = Math.atan2(Math.sin(t - (from + to) / 2), Math.cos(t - (from + to) / 2));
+        var tooth = from === undefined || Math.abs(d) <= (to - from) / 2;
+        o.push([c0 + (tooth && (i % 4 === 1 || i % 4 === 2) ? r + 1.8 : r) * Math.cos(t), c1 + (tooth && (i % 4 === 1 || i % 4 === 2) ? r + 1.8 : r) * Math.sin(t)]);
       }
-      var far = outline(Y[0]), near = outline(Y[1]);
-      for (var i = 0; i < far.length; i++) {          // 옆 두께(윗쪽·앞쪽을 향한 가장자리만)
-        var j = (i + 1) % far.length, ex = far[j][0] - far[i][0], ez = far[j][2] - far[i][2];
-        if (ez - ex >= 0) continue;
-        poly([far[i], far[j], near[j], near[i]], shade(col, .7), 'stroke="' + shade(col, .7) + '" stroke-width=".4"');
-      }
-      poly(near, shade(col, .95), EDGE);
-      poly(ring(function (rr, t) { return [x1 + rr * Math.cos(t), Y[1] + .1, z1 + rr * Math.sin(t)]; }, r * .45, 12), "#8a929b");
-      poly(ring(function (rr, t) { return [x2 + rr * Math.cos(t), Y[1] + .1, z2 + rr * Math.sin(t)]; }, r * .45, 12), "#8a929b");
+      return o;
+    }
+    function capsule(p1, p2, r1, r2) {                  // 끝이 둥근 막대 윤곽(2D)
+      var dx = p2[0] - p1[0], dz = p2[1] - p1[1], L = Math.hypot(dx, dz), base = Math.atan2(dx / L, -dz / L), o = [], i, t;
+      for (i = 0; i <= 8; i++) { t = base - Math.PI + Math.PI * i / 8; o.push([p2[0] + r2 * Math.cos(t), p2[1] + r2 * Math.sin(t)]); }
+      for (i = 0; i <= 8; i++) { t = base + Math.PI * i / 8; o.push([p1[0] + r1 * Math.cos(t), p1[1] + r1 * Math.sin(t)]); }
+      return o;
+    }
+    function frame(K, F) {                              // 무릎 K → 발 F 방향 좌표계: p(s, t)
+      var dx = F[0] - K[0], dz = F[1] - K[1], L = Math.hypot(dx, dz), u = [dx / L, dz / L], n = [-u[1], u[0]];
+      return { L: L, p: function (s, t) { return [K[0] + u[0] * s + n[0] * t, K[1] + u[1] * s + n[1] * t]; } };
     }
     function label(n, at, dx, dy, text, color, anchor) {
       anchor = anchor || "start";
@@ -1971,70 +1990,108 @@ input{font:inherit;border:1px solid var(--line);border-radius:10px;background:va
       cur.lpts.push([lx + (anchor === "end" ? -175 : 175), ly], [lx - 12, ly - 12], [lx, ly + 12]);
     }
 
-    var WHITE = "#eef0f3", LEG = "#d3d8de", SERVO = "#30343a", HIP = 76, L2 = 51.9, L3 = 50;
+    // 형태 참고: Instructables "ESP32 Small Robot Dog" 사진. 앞뒤 끝 타원 판(legs holder) + 베어링,
+    // ALPHA 서보 기어 ↔ 어깨 톱니(어깨가 x축으로 돌아 다리를 벌림), 어깨 C자 브래킷에 BETA 서보,
+    // 꺾인 윗다리(leg top)가 BETA 혼과 GAMMA 혼을 잇고, GAMMA 서보는 트러스 아랫다리(leg bottom) 위쪽 칸에 들어감.
+    var WHITE = "#eef0f3", LEG = "#e3e6ea", SERVO = "#30343a", SILVER = "#b8bec6", HIP = 76, PIV = 20, L2 = 51.9, L3 = 50;
     var D = Math.PI / 180, ku = L2 * Math.sin(45 * D), kd = L2 * Math.cos(45 * D);
     var fu = ku + L3 * Math.sin(-45 * D), fd = kd + L3 * Math.cos(-45 * D);   // 중립 90/45/90: 무릎은 뒤로, 발은 어깨 바로 아래
     var LEGS = { LF: [1, 1], RF: [1, -1], LH: [-1, 1], RH: [-1, -1] };
     // 왼앞 다리(LF)만 분해. 다른 다리는 제자리(오프셋 0)
-    var OFF = { 6: [40, 0, 60], 7: [0, 34, 0], 8: [0, 76, 0], 9: [0, 122, -6], 10: [0, 168, -10], 11: [0, 214, -14], 12: [0, 256, -24] };
+    var OFF = { 6: [40, 0, 62], 7: [0, 34, 0], 8: [0, 72, 0], 9: [0, 118, 0], 10: [0, 92, -62], 11: [0, 46, -78], 12: [0, 46, -112] };
     function off(leg, n) { return leg === "LF" ? OFF[n] : [0, 0, 0]; }
-    function servoBox(xa, xb, ya, yb, z0, z1) { box(xa, xb, ya, yb, z0, z1, SERVO); }
+    function ys(sy, a, b) { return [sy * a, sy * b]; }
 
-    function alphaServo(leg) {
-      var fx = LEGS[leg][0], sy = LEGS[leg][1];
-      begin("6", off(leg, 6), { inner: true, title: "⑥ ALPHA 서보 (" + leg + "): 다리 받침 안, 서보 기어로 어깨를 돌려 다리를 안쪽·바깥쪽으로 벌림" });
-      servoBox(fx * 44, fx * 67, sy * 14, sy * 26, 64, 88);
-      box(fx * 41, fx * 70, sy * 14, sy * 26, 82, 84.5, SERVO);
-      cylX(sy * 20, 76, 3.2, fx * 67, fx * 71, "#d9dde3");
-      if (leg === "LF") label(6, [67, 20, 64], 60, 18, "ALPHA 서보 ×4", "#5c6670");
+    function alphaServo(leg) {                          // 몸체 안, 축은 x(앞뒤), 끝 판 쪽에 서보 기어
+      var fx = LEGS[leg][0], sy = LEGS[leg][1], y = ys(sy, 1, 13.5);
+      begin("6", off(leg, 6), { inner: true, title: "⑥ ALPHA 서보 (" + leg + "): 몸체 안, 서보 기어로 어깨 톱니를 돌려 다리를 안쪽·바깥쪽으로 벌림" });
+      box(fx * 61, fx * 83, y[0], y[1], 66.5, 89.5, SERVO);
+      box(fx * 75, fx * 77.5, y[0], y[1], 62.5, 93.5, SERVO);
+      prisms([gearO(sy * 7, 78, 5, 10)], "x", fx * 83, fx * 86.5, "#f2f3f5");
+      if (leg === "LF") label(6, [86, 7, 84], 58, 10, "ALPHA 서보 + 서보 기어 ×4", "#5c6670");
     }
-    function legRest(leg) {
-      var fx = LEGS[leg][0], sy = LEGS[leg][1], hx = fx * 70.5, kx = hx - ku, kz = HIP - kd, fxp = hx - fu, fz = HIP - fd, lf = leg === "LF";
-      begin("7", off(leg, 7), { title: "⑦ 어깨 부품 (" + leg + "): shoulder part 1·2 + 서보 기어 + 베어링" });
-      box(hx - 17, hx + 17, sy * 28, sy * 33, 58, 95, WHITE);
-      box(hx - 17, hx + 17, sy * 28, sy * 48, 92, 96, WHITE);
-      cylX(sy * 20, 76, 8, fx * 71, fx * 74, "#cfd4da");
-      if (lf) label(7, [hx + 17, 33, 66], 46, 20, "어깨 부품 ×4", "#8a929b");
-      begin("8", off(leg, 8), { title: "⑧ BETA 서보 (" + leg + "): 윗다리를 앞뒤로" });
-      servoBox(hx - 11.5, hx + 11.5, sy * 34, sy * 46, 62, 90);
-      box(hx - 15, hx + 15, sy * 34, sy * 46, 84, 86.5, SERVO);
-      cylY(hx, HIP, 3.4, sy * 46, sy * 50, "#d9dde3");
-      if (lf) label(8, [hx - 11.5, 46, 70], -40, 6, "BETA 서보 ×4", "#5c6670", "end");
-      begin("9", off(leg, 9), { title: "⑨ 윗다리 (" + leg + "): BETA 혼에 끼우고 무릎에 GAMMA 서보" });
-      link(hx, HIP, kx, kz, 11, sy * 50, sy * 54, LEG);
-      if (lf) label(9, [hx - ku / 2, 55, HIP - kd / 2], -70, -20, "윗다리 ×4", "#8a929b", "end");
-      begin("10", off(leg, 10), { title: "⑩ GAMMA 서보 (" + leg + "): 무릎, 아랫다리를 굽힘" });
-      servoBox(kx - 6, kx + 17, sy * 55, sy * 67, kz - 11, kz + 11);
-      cylY(kx, kz, 3.4, sy * 67, sy * 71, "#d9dde3");
-      if (lf) label(10, [kx + 17, 67, kz + 8], 50, -26, "GAMMA 서보 ×4", "#5c6670");
-      begin("11", off(leg, 11), { title: "⑪ 아랫다리 (" + leg + "): GAMMA 혼에 끼움" });
-      link(kx, kz, fxp, fz, 9, sy * 71, sy * 75, LEG);
-      if (lf) label(11, [(kx + fxp) / 2, 76, (kz + fz) / 2], -64, 10, "아랫다리 ×4", "#8a929b", "end");
-      begin("12", off(leg, 12), { title: "⑫ 발 신발 (" + leg + "): 유연 필라멘트(선택)" });
-      cylY(fxp, fz, 5.5, sy * 69, sy * 78, "#5c6670");
-      if (lf) label(12, [fxp, 78, fz - 5], -50, 20, "발 신발 ×4", "#5c6670", "end");
+    function shoulderGear(leg) {                        // 어깨 톱니 + 베어링 축(끝 판 안쪽)
+      var fx = LEGS[leg][0], sy = LEGS[leg][1], inward = sy > 0 ? Math.PI : 0;
+      begin("7", off(leg, 7), { title: "⑦ 어깨 부품 (" + leg + "): 톱니가 ALPHA 서보 기어와 맞물림, 베어링으로 끝 판에 끼움" });
+      prisms([gearO(sy * PIV, 78, 7, 14, inward - 1.1, inward + 1.1), [[sy * 22, 72], [sy * 30, 72], [sy * 30, 84], [sy * 22, 84]]], "x", fx * 83, fx * 87, WHITE);
+      cylX(sy * PIV, 78, 4, fx * 87, fx * 92.5, SILVER);
+    }
+    function leg(lg) {
+      var fx = LEGS[lg][0], sy = LEGS[lg][1], hx = fx * 70.5, lf = lg === "LF";
+      var K = [hx - ku, HIP - kd], F = [hx - fu, HIP - fd], fr = frame(K, F), p = fr.p, L = fr.L;
+      // ⑪ 아랫다리: 위쪽은 GAMMA 서보 칸, 아래는 트러스, 끝은 발
+      begin("11", off(lg, 11), { title: "⑪ 아랫다리 (" + lg + "): leg bottom, 위쪽 칸에 GAMMA 서보" });
+      var o = [p(-11, -9), p(21, -9), p(L, -4.2)];
+      for (var i = 1; i < 8; i++) { var t = -Math.PI / 2 + Math.PI * i / 8; o.push(p(L + 4.2 * Math.cos(t), 4.2 * Math.sin(t))); }
+      o.push(p(L, 4.2), p(21, 9), p(-11, 9));
+      var y = ys(sy, 37.5, 45.5);
+      prisms([o], "y", y[0], y[1], LEG, [[p(-8.5, -6.4), p(18.5, -6.4), p(18.5, 6.4), p(-8.5, 6.4)], [p(23, -6.2), p(33, -5.2), p(33, 5.2), p(23, 6.2)], [p(36, -4.9), p(L - 5, -3.6), p(L - 5, 3.6), p(36, 4.9)]]);
+      if (lf) label(11, [p(36, 0)[0], 45.5, p(36, 0)[1]], -70, 8, "아랫다리 ×4", "#8a929b", "end");
+      // ⑩ GAMMA 서보: 축은 무릎(y), 몸통은 아랫다리 방향
+      begin("10", off(lg, 10), { title: "⑩ GAMMA 서보 (" + lg + "): 무릎, 아랫다리 칸에 들어가 아랫다리를 굽힘" });
+      y = ys(sy, 34, 48);
+      prisms([[p(-6, -6), p(17, -6), p(17, 6), p(-6, 6)]], "y", y[0], y[1], SERVO);
+      y = ys(sy, 40, 42.5);
+      prisms([[p(-9, -6), p(20, -6), p(20, 6), p(-9, 6)]], "y", y[0], y[1], SERVO);
+      cylY(K[0], K[1], 2.6, sy * 48, sy * 50, "#d9dde3");
+      if (lf) label(10, [K[0], 50, K[1] - 3], -40, -26, "GAMMA 서보 ×4", "#5c6670", "end");
+      // ⑫ 발 신발
+      begin("12", off(lg, 12), { title: "⑫ 발 신발 (" + lg + "): 유연 필라멘트(선택)" });
+      y = ys(sy, 36, 47);
+      prisms([capsule(p(L - 5, 0), F, 4.8, 5.4)], "y", y[0], y[1], "#4b525a");
+      if (lf) label(12, [F[0], 47, F[1] - 4], -50, 18, "발 신발 ×4", "#5c6670", "end");
+      // ⑦ 어깨 C자 브래킷(BETA 서보를 품음)
+      begin("7", off(lg, 7), { title: "⑦ 어깨 부품 (" + lg + "): shoulder part 1·2, BETA 서보를 품는 C자 브래킷" });
+      y = ys(sy, 27.5, 31.5); box(hx - 13, hx + 13, y[0], y[1], 57, 95, WHITE);
+      y = ys(sy, 27.5, 49); box(hx - 13, hx + 13, y[0], y[1], 57, 61, WHITE); box(hx - 13, hx + 13, y[0], y[1], 91, 95, WHITE);
+      if (lf) label(7, [hx + 13, 40, 59], 66, 26, "어깨 부품 ×4", "#8a929b");
+      // ⑧ BETA 서보: 축은 y(바깥), 혼은 바깥쪽
+      begin("8", off(lg, 8), { title: "⑧ BETA 서보 (" + lg + "): 어깨 브래킷 안, 윗다리를 앞뒤로" });
+      y = ys(sy, 33, 47); box(hx - 11.5, hx + 11.5, y[0], y[1], 64.5, 87.5, SERVO);
+      y = ys(sy, 39, 41.5); box(hx - 14.5, hx + 14.5, y[0], y[1], 64.5, 87.5, SERVO);
+      cylY(hx, HIP, 2.6, sy * 47, sy * 50, "#d9dde3");
+      if (lf) label(8, [hx - 11.5, 47, 70], -46, -6, "BETA 서보 ×4", "#5c6670", "end");
+      // ⑨ 윗다리: 가운데가 꺾인 판, 양 끝에 혼 구멍
+      begin("9", off(lg, 9), { title: "⑨ 윗다리 (" + lg + "): leg top, BETA 혼과 GAMMA 혼을 이음" });
+      var H = [hx, HIP], M = [(H[0] + K[0]) / 2 - 4, (H[1] + K[1]) / 2 - 4];
+      y = ys(sy, 50, 53.5);
+      prisms([capsule(H, M, 5.2, 3.8), capsule(M, K, 3.8, 5.2)], "y", y[0], y[1], LEG,
+        [circ(H[0], H[1], 2.8, 12), circ(K[0], K[1], 2.8, 12)]);
+      if (lf) label(9, [M[0], 53.5, M[1]], -70, -26, "윗다리 ×4", "#8a929b", "end");
+    }
+    function endPlate(fx) {                             // 앞뒤 끝 타원 판(legs holder) + 베어링 구멍
+      var o = [], i, t;
+      for (i = 0; i <= 10; i++) { t = -Math.PI / 2 + Math.PI * i / 10; o.push([22 + 22 * Math.cos(t), 78 + 22 * Math.sin(t)]); }
+      for (i = 0; i <= 10; i++) { t = Math.PI / 2 + Math.PI * i / 10; o.push([-22 + 22 * Math.cos(t), 78 + 22 * Math.sin(t)]); }
+      prisms([o], "x", fx * 92, fx * 97, WHITE, [circ(PIV, 78, 6, 16), circ(-PIV, 78, 6, 16), circ(0, 70, 2, 8), circ(0, 88, 2, 8), circ(36, 78, 1.6, 8), circ(-36, 78, 1.6, 8)]);
+      if (fx > 0) { cylX(PIV, 78, 4, 92, 97.6, SILVER); cylX(-PIV, 78, 4, 92, 97.6, SILVER); }
+    }
+    function sideWall(sy) {                             // 몸체 옆벽: 워런 트러스
+      var y = ys(sy, 27, 30), holes = [];
+      for (var i = 0; i < 8; i++) {
+        var a = -84 + i * 21;
+        holes.push([[a, 66], [a + 18, 66], [a + 9, 79]]);
+        if (i < 7) holes.push([[a + 10.5, 79], [a + 28.5, 79], [a + 19.5, 66]]);
+      }
+      prisms([[[-92, 63], [92, 63], [92, 82], [-92, 82]]], "y", y[0], y[1], WHITE, sy > 0 ? holes : []);
     }
 
     // ---- 먼 쪽 다리(오른쪽) ----
-    legRest("RH"); legRest("RF");
+    leg("RH"); leg("RF");
     // ---- 배터리 ----
-    begin("2", [160, 0, -30], { title: "② 배터리 2×18650 홀더: 몸체 아래" });
+    begin("2", [178, 0, -48], { title: "② 배터리 2×18650 홀더: 몸체 아래" });
     box(-38, 38, -21, 21, 44, 58, "#2b2f35");
     cylX(-10.5, 55, 9, -33, 34, "#2f7fd1"); cylX(10.5, 55, 9, -33, 34, "#2f7fd1");
     label(2, [-38, 21, 50], -50, 24, "배터리 2×18650", "#2f7fd1", "end");
-    // ---- 몸체 프레임 + 다리 받침 ----
-    begin("1", [0, 0, 0], { title: "① 몸체 프레임 + 다리 받침(legs holder): 앞뒤 끝에 ALPHA 서보가 들어감" });
-    box(-92, 92, -30, 30, 60, 64, WHITE);
-    box(-92, 92, -30, -27, 64, 80, WHITE);
-    box(-96, -92, -36, 36, 56, 96, WHITE);
+    // ---- 몸체 프레임: 뒤 끝 판, 바닥, 먼 쪽 벽 ----
+    begin("1", [0, 0, 0], { title: "① 몸체 프레임 + 앞뒤 끝 판(legs holder): 베어링으로 어깨를 받침" });
+    endPlate(-1);
+    box(-92, 92, -27, 27, 60, 63, WHITE);
+    sideWall(-1);
     alphaServo("RH"); alphaServo("RF"); alphaServo("LH"); alphaServo("LF");
+    shoulderGear("RH"); shoulderGear("RF"); shoulderGear("LH"); shoulderGear("LF");
     begin("1", [0, 0, 0]);
-    box(-92, 92, 27, 30, 64, 80, WHITE);
-    for (var i = 0; i < 6; i++) poly([[-80 + i * 28, 30.1, 66], [-66 + i * 28, 30.1, 78], [-52 + i * 28, 30.1, 66]], "#c9ced5");
-    box(92, 96, -36, 36, 56, 96, WHITE);
-    poly(ring(function (rr, t) { return [96.1, 20 + rr * Math.cos(t), 76 + rr * Math.sin(t)]; }, 4.5, 12), "#b8bec6");
-    poly(ring(function (rr, t) { return [96.1, -20 + rr * Math.cos(t), 76 + rr * Math.sin(t)]; }, 4.5, 12), "#b8bec6");
-    label(1, [96, -10, 60], 60, 34, "몸체 프레임 + 다리 받침", "#8a929b");
+    sideWall(1);
     // ---- 메인 보드 ----
     begin("3", [0, 0, 46], { title: "③ 메인 보드 50×70 mm: Mini360 ×3, MPU9250, INA219, 서보 헤더 12개" });
     box(-35, 35, -25, 25, 80, 81.6, "#2e8b57");
@@ -2048,18 +2105,23 @@ input{font:inherit;border:1px solid var(--line);border-radius:10px;background:va
     box(6, 22, -9, 9, 87.6, 90.5, "#c3c8cf");
     box(-28, -21, -4, 4, 87.6, 90.5, "#9aa1a9");
     label(4, [25, 14, 88], 50, -14, "ESP32 30핀", "#22262c");
-    // ---- 덮개 ----
+    // ---- 덮개(트러스) + 클립 ----
     begin("5", [0, 0, 118], { title: "⑤ 덮개(트러스) + 클립 ×2: 맨 위에 덮고 클립으로 고정" });
-    box(-60, 60, -30, 30, 96, 99, WHITE);
+    var cov = [];
     for (var j = 0; j < 5; j++) {
       var x0 = -54 + j * 22;
-      poly([[x0, -24, 99.05], [x0 + 18, -24, 99.05], [x0 + 9, -3, 99.05]], "#c9ced5");
-      poly([[x0, 24, 99.05], [x0 + 18, 24, 99.05], [x0 + 9, 3, 99.05]], "#c9ced5");
+      cov.push([[x0, -24], [x0 + 18, -24], [x0 + 9, -3]], [[x0, 24], [x0 + 18, 24], [x0 + 9, 3]]);
     }
+    box(-60, 60, -30, 30, 96, 99, WHITE);
+    cov.forEach(function (c) { poly(c.map(function (q) { return [q[0], q[1], 99.05]; }), shade(WHITE, .45)); });
     box(-52, -46, -32, 32, 99, 103, "#dfe3e8"); box(46, 52, -32, 32, 99, 103, "#dfe3e8");
     label(5, [60, 0, 99], 70, 4, "덮개 + 클립", "#8a929b");
     // ---- 가까운 쪽 다리(왼쪽) ----
-    legRest("LH"); legRest("LF");
+    leg("LH"); leg("LF");
+    // ---- 앞 끝 판(맨 앞) ----
+    begin("1", [0, 0, 0]);
+    endPlate(1);
+    label(1, [97, -30, 66], 50, 40, "몸체 프레임 + 앞뒤 끝 판", "#8a929b");
 
     // ---- 분해 위치(화면 px) ----
     function offPx(o) { var a = P(0, 0, 0), b = P(o[0], o[1], o[2]); return [b[0] - a[0], b[1] - a[1]]; }
@@ -2075,8 +2137,8 @@ input{font:inherit;border:1px solid var(--line);border-radius:10px;background:va
       });
       return '<g class="xp' + (p.inner ? " inner" : "") + '" data-part="' + p.part + '" style="' + p.css + '">' + (p.title ? "<title>" + p.title + "</title>" : "") + p.svg + "</g>";
     });
-    var guides = [[[0, 0, 118], [0, 0, 99]], [[0, 0, 82], [0, 0, 87]], [[0, 0, 46], [0, 0, 81]], [[160, 0, -30], [30, 0, 50]],
-      [[0, 256, -24], [70, 76, 4]], [[40, 0, 60], [60, 20, 76]]].map(function (g) {
+    var guides = [[[0, 0, 118], [0, 0, 99]], [[0, 0, 82], [0, 0, 87]], [[0, 0, 46], [0, 0, 81]], [[178, 0, -48], [30, 0, 50]],
+      [[0, 46, -112], [69, 41, 4]], [[40, 0, 62], [83, 7, 78]]].map(function (g) {
       var o = g[0], at = g[1], a = P(at[0], at[1], at[2]), b = P(at[0] + o[0], at[1] + o[1], at[2] + o[2]);
       return '<line x1="' + f1(a[0]) + '" y1="' + f1(a[1]) + '" x2="' + f1(b[0]) + '" y2="' + f1(b[1]) + '"/>';
     });
