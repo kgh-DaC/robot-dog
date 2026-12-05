@@ -285,7 +285,7 @@ X3 = 33.33                    # channel between the MPU module and the narrow ri
 trk("B", 0.5, [(XR2, ry(14)), (X3, ry(14) - 1.83), (X3, my(0)), (MPU_X, my(0))], "+3V3")
 trk("F", 0.5, [(XR2, ry(14)), (33.0, 45.72), (INA_X[5], 47.37), (INA_X[5], INA_Y)], "+3V3")
 # I2C: ESP32 -> MPU on top (straight left under the module), vias down to two columns -> INA219 on the bottom
-SCL_VIA, SDA_VIA = (28.0, my(2)), (27.0, 16.0)
+SCL_VIA, SDA_VIA = (28.0, my(2)), (27.0, 14.54)   # y between bottom text rows
 VIAS.append((SCL_VIA[0], SCL_VIA[1], "SCL"))
 VIAS.append((SDA_VIA[0], SDA_VIA[1], "SDA"))
 trk("F", 0.3, [(XR2, ry(1)), (MPU_X, my(2))], "SCL")
@@ -354,14 +354,15 @@ txt("3V3", 33.0, ry(14) + 1.5, 0.8, anchor="r")
 txt("ESP32 30P", 21.0, 3.2, 0.9)
 txt("USB v", 30.0, 48.9, 0.8)
 # bottom silk: title + servo map
-txt("ROBOT DOG MAIN v3", 20.5, 4.0, 1.1, layer="B")
-txt("2026-12-06  50x70", 20.5, 6.0, 0.9, layer="B")
+BX = 28.1                     # bottom text column: between the MPU header (x 18.6) and the right ESP32 row
+txt("ROBOT DOG MAIN v3", BX, 3.4, 1.1, layer="B")
+txt("2026-12-06  50x70", BX, 5.3, 0.9, layer="B")
 rows = ["SERVO   GPIO", "LF A/B/G 25/26/27", "RF A/B/G 16/18/17", "LH A/B/G 13/12/14", "RH A/B/G 4/2/15",
         "IMU AD0=GND 0x68", "INA219 0x40", "I2C SDA21 SCL22"]
 for k, r in enumerate(rows):
-    txt(r, 20.5, 9.5 + k * 1.75, 0.9, layer="B")
-txt("BAT+ > SW > J1+", 20.5, 26.6, 0.9, layer="B")
-txt("ESP32 30P rows 25.4mm", 20.5, 28.6, 0.9, layer="B")
+    txt(r, BX, 7.54 + k * 2.0, 0.85, layer="B")   # rows straddle the I2C vias
+txt("BAT+ > SW > J1+", BX, 24.6, 0.85, layer="B")
+txt("ESP32 30P rows 25.4mm", BX, 26.6, 0.85, layer="B")
 
 
 # =================================================================== geometry
@@ -423,7 +424,7 @@ def thermal_pour(layer, extra_vias=()):
 # first pass pours, then stitching vias where both pours exist
 POUR = {"F": thermal_pour("F"), "B": thermal_pour("B")}
 both = POUR["F"].intersection(POUR["B"]).buffer(-0.9, quad_segs=QS)
-pad_keep = unary_union([p.geom(1.0) for p in ALL_PADS] + [via_geom(v).buffer(1.0) for v in VIAS])
+pad_keep = unary_union([p.geom(1.0) for p in ALL_PADS] + [via_geom(v).buffer(1.0) for v in VIAS] + [box(19.0, 2.6, 37.0, 29.4)])   # last box: bottom silk text column
 stitch = []
 yy = 3.0
 while yy < H:
