@@ -1735,7 +1735,8 @@ input{font:inherit;border:1px solid var(--line);border-radius:10px;background:va
     out.push(box(12.2, 49.5, 37.8, 69.5) + t(X(25), Y(62), "INA219 (U3)", "middle", "fill:" + SILK + ";font-size:13px;font-weight:700") +
       t(X(25), Y(64.6), "나사 단자 없음", "middle", "fill:" + DIM + ";font-size:9px"));
     var ina = pinGroup("ina"), pw = pinGroup("pwr");
-    [["VCC", pw.color, "3V3"], ["GND", MINUS, "GND"], ["SCL", ina.color, "GPIO22"], ["SDA", ina.color, "GPIO21"], ["VIN-", PLUS, "Mini360 3개 입력"], ["VIN+", PLUS, "J1 +"]]
+    // PCB v3: module component side up, so the header reads VIN+ ... VCC from the left
+    [["VIN+", PLUS, "J1 +"], ["VIN-", PLUS, "Mini360 3개 입력"], ["SDA", ina.color, "GPIO21"], ["SCL", ina.color, "GPIO22"], ["GND", MINUS, "GND"], ["VCC", pw.color, "3V3"]]
       .forEach(function (p, i) {
         var x = 18.7 + i * 2.54;
         out.push(pad(x, 51.5, p[1], "INA219 " + p[0] + " → " + p[2]) +
@@ -1745,19 +1746,22 @@ input{font:inherit;border:1px solid var(--line);border-radius:10px;background:va
     // PS1 + C1 (under the ESP32)
     out.push(box(15, 30.5, 32.5, 41.7) + t(X(23.75), Y(35), "PS1 5.2V", "middle", "fill:" + SILK + ";font-size:12px;font-weight:700") +
       t(X(23.75), Y(37.3), "→ ESP32 VIN", "middle", "fill:" + DIM + ";font-size:9px"));
-    out.push(pad(16.2, 32, MINUS, "PS1 OUT- (GND)") + pad(31, 32, MINUS, "PS1 IN- (GND)") + pad(16.2, 40, pw.color, "PS1 OUT+ 5.2 V → VIN") + pad(31, 40, PLUS, "PS1 IN+ ← INA219 VIN-"));
-    out.push('<polyline points="' + X(16.2) + "," + Y(40) + " " + X(16.2) + "," + Y(43.06) + " " + X(12.3) + "," + Y(43.06) +
+    // PCB v3: IN end left, OUT end right, + side down (module component side up)
+    out.push(pad(16.2, 32, MINUS, "PS1 IN- (GND)") + pad(31, 32, MINUS, "PS1 OUT- (GND)") + pad(16.2, 40, PLUS, "PS1 IN+ ← INA219 VIN-") + pad(31, 40, pw.color, "PS1 OUT+ 5.2 V → VIN"));
+    out.push(t(X(18.6), Y(38.6), "IN", "start", "fill:" + SILK + ";font-size:9px;font-weight:700") + t(X(28.6), Y(38.6), "OUT", "end", "fill:" + SILK + ";font-size:9px;font-weight:700"));
+    out.push('<polyline points="' + X(31) + "," + Y(40) + " " + X(31) + "," + Y(41.3) + " " + X(28.8) + "," + Y(43.06) + " " + X(12.3) + "," + Y(43.06) +
       '" style="fill:none;stroke:' + pw.color + ';stroke-width:3;opacity:.8"/>');
     out.push(ring(17.8, 45.6, 2.6) + t(X(21.6), Y(45.6), "C1", "middle", "fill:" + SILK + ";font-size:9px"));
 
     // MPU9250 (U2)
     var imu = pinGroup("imu");
-    out.push(box(17.2, 4, 32.8, 29.7) + t(X(22), Y(16.5), "MPU9250", "middle", "fill:" + SILK + ";font-size:12px;font-weight:700") +
-      t(X(22), Y(18.8), "(U2)", "middle", "fill:" + DIM + ";font-size:9px") + t(X(22), Y(23.5), "AD0=GND", "middle", "fill:" + SILK + ";font-size:9px;font-weight:700"));
+    // PCB v3: header on the module's left edge (component side up)
+    out.push(box(17.2, 4, 32.8, 29.7) + t(X(27.6), Y(16.5), "MPU9250", "middle", "fill:" + SILK + ";font-size:12px;font-weight:700") +
+      t(X(27.6), Y(18.8), "(U2)", "middle", "fill:" + DIM + ";font-size:9px") + t(X(27.6), Y(23.5), "AD0=GND", "middle", "fill:" + SILK + ";font-size:9px;font-weight:700"));
     ["VCC", "GND", "SCL", "SDA", "EDA", "ECL", "AD0", "INT", "NCS", "FSY"].forEach(function (n, i) {
       var y = 5.4 + i * 2.59, fill = n === "VCC" ? pw.color : n === "GND" || n === "AD0" ? MINUS : n === "SCL" || n === "SDA" ? imu.color : "#6c7a70";
       var tip = "MPU9250 " + n + (n === "VCC" ? " ← 3V3" : n === "SCL" ? " → GPIO22" : n === "SDA" ? " → GPIO21" : n === "AD0" ? " → GND (주소 0x68)" : n === "GND" ? "" : " (연결 안 함)");
-      out.push(pad(31.5, y, fill, tip) + t(X(30.2), Y(y), n, "end", "fill:" + SILK + ";font-size:9px;font-weight:700"));
+      out.push(pad(18.6, y, fill, tip) + t(X(19.9), Y(y), n, "start", "fill:" + SILK + ";font-size:9px;font-weight:700"));
     });
 
     // ESP32 DevKit (dashed: it plugs into female headers above U2/PS1)
@@ -1839,7 +1843,7 @@ input{font:inherit;border:1px solid var(--line);border-radius:10px;background:va
     $("pinSvg").innerHTML = pinSvg();
     $("pinNote").textContent = SERVO_NOTE + ". 핀 값은 펌웨어 기본값이며 로봇에서 읽어 온 값이 아닙니다 " +
       "(시험용 PIN LF GAMMA 명령으로 바꾼 핀은 반영되지 않음). 그림은 메인 보드 설계(hardware/pcb/out/robotdog_main_top.png)를 위에서 본 모습이고, " +
-      "회로는 회로도.jpg와 같아서 기판 없이 배선해도 핀 번호는 같습니다. 모듈 치수·핀 순서(Mini360·INA219·ESP32)는 실물로 확인 전입니다. " +
+      "회로는 회로도.jpg와 같아서 기판 없이 배선해도 핀 번호는 같습니다. 기판 v3(2026-12-06)은 MPU9250·INA219·Mini360을 모두 부품 면이 위로 오게 다는 배치입니다(1차 기판 v2는 MPU9250·INA219·PS1·PS3가 뒤집혀야 맞음). " +
       "자세한 배선: hardware/pcb/README.md";
   }
   renderPins();
