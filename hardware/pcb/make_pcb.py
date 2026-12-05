@@ -143,8 +143,9 @@ for x in (XL, XR):
     u1.rect(x - 1.27, ry(0) - 1.27, x + 1.27, ry(NPIN - 1) + 1.27)
 u1.rect(11.0, ry(0) - 12.4, 39.0, ry(NPIN - 1) + 3.5, layer="fab")     # 28 x 51.5 board outline (raised)
 
-# U2: MPU9250 (GY-9250) 1x10 header, its SCL pin level with the ESP32 SCL pin
-MPU_X = 31.5
+# U2: MPU9250 (GY-9250) 1x10 header, its SCL pin level with the ESP32 SCL pin.
+# v3: header on the LEFT edge of the module so it sits component side up (v2 needed it upside down).
+MPU_X = 18.6
 MY0 = ry(1) - 2 * P
 MPU_PINS = ["VCC", "GND", "SCL", "SDA", "EDA", "ECL", "AD0", "INT", "NCS", "FSYNC"]
 MPU_NETS = ["+3V3", "GND", "SCL", "SDA", None, None, "GND", None, None, None]   # AD0 -> GND (I2C 0x68)
@@ -157,16 +158,17 @@ def my(k):
 u2 = fp("U2", "MPU9250 (GY-9250)", 25.0, my(4.5), "MPU9250 module 25.5x15.5, 1x10 header")
 for k in range(10):
     u2.pad(k + 1, MPU_X, my(k), MPU_NETS[k], shape="rect" if k == 0 else "circle")
-u2.rect(MPU_X - 14.2, my(0) - 1.3, MPU_X + 1.3, my(0) - 1.3 + 25.5)
+u2.rect(MPU_X - 1.3, my(0) - 1.3, MPU_X + 14.2, my(0) - 1.3 + 25.5)
 
-# U3: INA219 module (Adafruit 904 order), 1x6 header, bottom middle (USB plug passes above it)
+# U3: INA219 module (Adafruit 904 order), 1x6 header, bottom middle (USB plug passes above it).
+# v3: pin order reversed left-to-right so the module sits component side up (v2 needed it upside down).
 INA_Y = 51.0
-INA_PINS = ["VCC", "GND", "SCL", "SDA", "VIN-", "VIN+"]
-INA_NETS = ["+3V3", "GND", "SCL", "SDA", "VIN_BUCK", "VBAT_SW"]
+INA_PINS = ["VIN+", "VIN-", "SDA", "SCL", "GND", "VCC"]
+INA_NETS = ["VBAT_SW", "VIN_BUCK", "SDA", "SCL", "GND", "+3V3"]
 INA_X = [round(25.0 + (k - 2.5) * P, 3) for k in range(6)]
 u3 = fp("U3", "INA219 module", 25.0, INA_Y, "INA219 breakout (Adafruit 904 pin order), 1x6 header, screw terminal NOT fitted")
 for k in range(6):
-    u3.pad(k + 1, INA_X[k], INA_Y, INA_NETS[k], shape="rect" if k == 0 else "circle")
+    u3.pad(6 - k, INA_X[k], INA_Y, INA_NETS[k], shape="rect" if k == 5 else "circle")   # pad 1 = VCC
 u3.rect(12.2, INA_Y - 1.4, 37.8, INA_Y - 1.4 + 20.4)
 
 
@@ -180,15 +182,17 @@ def mini360(ref, value, pads, outline, desc):
     return f
 
 
-# PS1: ESP32 buck (5.2 V), horizontal, under the ESP32 below the MPU.  OUT end left, + side down.
+# Mini360 seen component side up: OUT end up, IN end down => + pins on the right (PS2 is the reference;
+# v2 had PS1 and PS3 mirrored, so they had to be soldered upside down).
+# PS1: ESP32 buck (5.2 V), horizontal, under the ESP32 below the MPU.  v3: IN end left, OUT end right, + side down.
 PS1C = (23.6, 36.1)
 cx, cy = PS1C
 ps1 = mini360("PS1", "Mini360 -> 5.2V (ESP32)", [
-    (1, "IN+", cx + 7.2, cy + 4.2, "VIN_BUCK", False), (2, "IN-", cx + 7.2, cy - 4.2, "GND", False),
-    (3, "OUT+", cx - 7.2, cy + 4.2, "+5V_ESP", False), (4, "OUT-", cx - 7.2, cy - 4.2, "GND", False)],
+    (1, "IN+", cx - 7.2, cy + 4.2, "VIN_BUCK", False), (2, "IN-", cx - 7.2, cy - 4.2, "GND", False),
+    (3, "OUT+", cx + 7.2, cy + 4.2, "+5V_ESP", False), (4, "OUT-", cx + 7.2, cy - 4.2, "GND", False)],
     (cx - 8.6, cy - 5.6, cx + 8.6, cy + 5.6), "Mini360 buck 17.2x11.2")
-PS1_OUTP = (cx - 7.2, cy + 4.2)
-PS1_INP = (cx + 7.2, cy + 4.2)
+PS1_OUTP = (cx + 7.2, cy + 4.2)
+PS1_INP = (cx - 7.2, cy + 4.2)
 # PS2: left servo rail (6 V), vertical, OUT end up, + side towards the ESP32
 cx, cy = 5.6, 49.5
 ps2 = mini360("PS2", "Mini360 -> 6V (servo L)", [
@@ -196,13 +200,13 @@ ps2 = mini360("PS2", "Mini360 -> 6V (servo L)", [
     (3, "OUT+", cx + 4.2, cy - 7.2, "+6V_SRV_L", True), (4, "OUT-", cx - 4.2, cy - 7.2, "GND", True)],
     (cx - 5.6, cy - 8.6, cx + 5.6, cy + 8.6), "Mini360 buck 17.2x11.2")
 PS2_OUTP, PS2_INP = (cx + 4.2, cy - 7.2), (cx + 4.2, cy + 7.2)
-# PS3: right servo rail (6 V), mirrored
+# PS3: right servo rail (6 V), same orientation as PS2 (v3: no longer mirrored), + side at the board edge
 cx, cy = 44.4, 49.5
 ps3 = mini360("PS3", "Mini360 -> 6V (servo R)", [
-    (1, "IN+", cx - 4.2, cy + 7.2, "VIN_BUCK", True), (2, "IN-", cx + 4.2, cy + 7.2, "GND", True),
-    (3, "OUT+", cx - 4.2, cy - 7.2, "+6V_SRV_R", True), (4, "OUT-", cx + 4.2, cy - 7.2, "GND", True)],
+    (1, "IN+", cx + 4.2, cy + 7.2, "VIN_BUCK", True), (2, "IN-", cx - 4.2, cy + 7.2, "GND", True),
+    (3, "OUT+", cx + 4.2, cy - 7.2, "+6V_SRV_R", True), (4, "OUT-", cx - 4.2, cy - 7.2, "GND", True)],
     (cx - 5.6, cy - 8.6, cx + 5.6, cy + 8.6), "Mini360 buck 17.2x11.2")
-PS3_OUTP, PS3_INP = (cx - 4.2, cy - 7.2), (cx - 4.2, cy + 7.2)
+PS3_OUTP, PS3_INP = (cx + 4.2, cy - 7.2), (cx + 4.2, cy + 7.2)
 
 # Servo headers 1x3 (pin1 = signal, square). Left: GND outer, V+ middle, S inner.
 LS = {"GND": 2.6, "V": 5.14, "S": 7.68}
@@ -264,28 +268,32 @@ for lay in ("F", "B"):
     trk(lay, 1.5, [(CL_X, 16.75), (CL_X, LAST_L)], "+6V_SRV_L")
     trk(lay, 1.5, [(CR_X, 16.75), (CR_X, LAST_R)], "+6V_SRV_R")
 trk("F", 2.0, [(CL_X, LAST_L), (CL_X, LAST_L + 1.5), (PS2_OUTP[0] - 2.36, PS2_OUTP[1]), PS2_OUTP], "+6V_SRV_L")
-trk("F", 2.0, [(CR_X, LAST_R), (CR_X, LAST_R + 1.5), (PS3_OUTP[0] + 2.36, PS3_OUTP[1]), PS3_OUTP], "+6V_SRV_R")
+trk("F", 2.0, [(CR_X, LAST_R), (CR_X, LAST_R + 1.5), (PS3_OUTP[0] - 2.36, PS3_OUTP[1]), (PS3_OUTP[0] - 0.4, PS3_OUTP[1])], "+6V_SRV_R")
 
-# battery (after switch) -> INA219 VIN+   (top)
-trk("F", 2.0, [(41.5, 66.2), (37.0, 61.7), (37.0, 53.4), (34.6, 51.0), (INA_X[5], INA_Y)], "VBAT_SW")
+# battery (after switch) -> INA219 VIN+ (left end of the INA header), under the INA219 board   (top)
+trk("F", 2.0, [(41.5, 66.2), (37.0, 61.7), (37.0, 58.0), (35.0, 56.0), (20.65, 56.0), (INA_X[0], 54.0), (INA_X[0], INA_Y)], "VBAT_SW")
 # INA219 VIN- -> three bucks   (bottom)
-trk("B", 2.0, [(INA_X[4], INA_Y), (INA_X[4], 55.0)], "VIN_BUCK")
-trk("B", 2.0, [PS2_INP, (PS2_INP[0] + 1.7, 55.0), (36.0, 55.0), (PS3_INP[0] - 2.5, PS3_INP[1]), PS3_INP], "VIN_BUCK")
-trk("B", 2.0, [(INA_X[4], INA_Y), (INA_X[4], 49.5), (PS1_INP[0], 47.5), PS1_INP], "VIN_BUCK")
-# 5 V: PS1 OUT+ -> C1+ -> ESP32 VIN pin   (top)
-trk("F", 1.0, [PS1_OUTP, (PS1_OUTP[0], 42.2), (17.75, 43.55), (17.75, C1Y)], "+5V_ESP")
-trk("F", 1.0, [(PS1_OUTP[0], 42.2), (PS1_OUTP[0] - 1.36, ry(14)), (XL, ry(14))], "+5V_ESP")
+trk("B", 2.0, [(INA_X[1], INA_Y), (INA_X[1], 55.0)], "VIN_BUCK")
+trk("B", 2.0, [PS2_INP, (PS2_INP[0] + 1.7, 55.0), (37.0, 55.0), (39.0, 53.0), (46.4, 53.0),
+               (PS3_INP[0] - 0.4, 54.8), (PS3_INP[0] - 0.4, PS3_INP[1])], "VIN_BUCK")
+trk("B", 2.0, [(INA_X[1], INA_Y), (INA_X[1], 48.5), (16.2, 48.5), (15.1, 47.4), (15.1, 42.2), PS1_INP], "VIN_BUCK")
+# 5 V: PS1 OUT+ -> ESP32 VIN pin, branch to C1+   (top)
+trk("F", 1.0, [PS1_OUTP, (PS1_OUTP[0], 41.3), (28.54, ry(14)), (XL, ry(14))], "+5V_ESP")
+trk("F", 1.0, [(19.0, ry(14)), (17.75, C1Y)], "+5V_ESP")
 # 3V3 (ESP32 right row, bottom pin): up to MPU VCC on the bottom layer, across to INA219 VCC on top
-X3 = 33.33                    # channel between the MPU column and the narrow right row
+X3 = 33.33                    # channel between the MPU module and the narrow right row
 trk("B", 0.5, [(XR2, ry(14)), (X3, ry(14) - 1.83), (X3, my(0)), (MPU_X, my(0))], "+3V3")
-trk("F", 0.5, [(XR2, ry(14)), (33.0, 45.72), (22.5, 45.72), (22.5, 48.0), (20.0, 48.0), (INA_X[0], 49.35), (INA_X[0], INA_Y)], "+3V3")
-# I2C: ESP32 -> MPU on top, MPU -> INA219 on the bottom
+trk("F", 0.5, [(XR2, ry(14)), (33.0, 45.72), (INA_X[5], 47.37), (INA_X[5], INA_Y)], "+3V3")
+# I2C: ESP32 -> MPU on top (straight left under the module), vias down to two columns -> INA219 on the bottom
+SCL_VIA, SDA_VIA = (28.0, my(2)), (27.0, 16.0)
+VIAS.append((SCL_VIA[0], SCL_VIA[1], "SCL"))
+VIAS.append((SDA_VIA[0], SDA_VIA[1], "SDA"))
 trk("F", 0.3, [(XR2, ry(1)), (MPU_X, my(2))], "SCL")
-trk("F", 0.3, [(XR2, ry(4)), (X3, ry(4)), (X3, my(3) + 1.12), (MPU_X + 0.7, my(3)), (MPU_X, my(3))], "SDA")
-trk("B", 0.3, [(MPU_X, my(2)), (27.0, my(2)), (27.0, 47.0), (INA_X[2], 50.27), (INA_X[2], INA_Y)], "SCL")
-trk("B", 0.3, [(MPU_X, my(3)), (28.0, my(3)), (28.0, 47.5), (INA_X[3], 49.23), (INA_X[3], INA_Y)], "SDA")
-# MPU9250 AD0 -> GND: explicit trace up to the module's own GND pin => address 0x68
-trk("F", 0.4, [(MPU_X, my(6)), (29.9, my(6)), (29.9, my(1)), (MPU_X, my(1))], "GND")
+trk("F", 0.3, [(XR2, ry(4)), (27.0, ry(4)), (27.0, my(3)), (MPU_X, my(3))], "SDA")
+trk("B", 0.3, [SCL_VIA, (28.0, 47.5), (INA_X[3], 49.23), (INA_X[3], INA_Y)], "SCL")
+trk("B", 0.3, [SDA_VIA, (27.0, 47.0), (INA_X[2], 50.27), (INA_X[2], INA_Y)], "SDA")
+# MPU9250 AD0 -> GND: explicit trace up to the module's own GND pin => address 0x68   (bottom, right of the pins)
+trk("B", 0.4, [(MPU_X, my(6)), (20.2, my(6)), (20.2, my(1)), (MPU_X, my(1))], "GND")
 # ESP32 GND pins tied together on top as well (pour also joins them)
 trk("F", 0.6, [(XL, ry(13)), (XL + 1.9, ry(13))], "GND")
 
@@ -311,17 +319,17 @@ txt("LH", 0.95, ry(11), 1.0, rot=90)
 txt("RF", 49.05, ry(7.5), 1.0, rot=90)
 txt("RH", 49.05, ry(11), 1.0, rot=90)
 for k, name in enumerate(MPU_PINS):
-    txt(name[:3] if name != "FSYNC" else "FSY", 29.4, my(k), 0.9, anchor="r")
-txt("AD0=GND", 23.0, my(7.4), 1.0)
-txt("MPU9250", 21.3, my(5.0), 1.1)
+    txt(name[:3] if name != "FSYNC" else "FSY", MPU_X + 1.2, my(k), 0.9, anchor="l")
+txt("AD0=GND", 27.6, my(7.4), 1.0)
+txt("MPU9250", 27.6, my(5.0), 1.1)
 for k, name in enumerate(INA_PINS):
     txt(name, INA_X[k], INA_Y + 1.6, 0.9, rot=90, anchor="r")
 txt("INA219", 25.0, 61.0, 1.4)
 txt("(no screw terminal)", 25.0, 63.2, 1.0)
 # buck labels
 txt("PS1 5.2V", PS1C[0], PS1C[1] - 1.0, 1.1)
-txt("IN", PS1C[0] + 4.6, PS1C[1] + 2.3, 0.9)
-txt("OUT", PS1C[0] - 4.4, PS1C[1] + 2.3, 0.9)
+txt("IN", PS1C[0] - 4.6, PS1C[1] + 2.3, 0.9)
+txt("OUT", PS1C[0] + 4.4, PS1C[1] + 2.3, 0.9)
 txt("+", PS1_OUTP[0], PS1_OUTP[1] - 2.0, 0.9)
 txt("+", PS1_INP[0], PS1_INP[1] - 2.0, 0.9)
 txt("PS2 6V", 5.6, 49.5, 1.0, rot=90)
@@ -346,8 +354,8 @@ txt("3V3", 33.0, ry(14) + 1.5, 0.8, anchor="r")
 txt("ESP32 30P", 21.0, 3.2, 0.9)
 txt("USB v", 30.0, 48.9, 0.8)
 # bottom silk: title + servo map
-txt("ROBOT DOG MAIN v2", 20.5, 4.0, 1.1, layer="B")
-txt("2026-11-16  50x70", 20.5, 6.0, 0.9, layer="B")
+txt("ROBOT DOG MAIN v3", 20.5, 4.0, 1.1, layer="B")
+txt("2026-12-06  50x70", 20.5, 6.0, 0.9, layer="B")
 rows = ["SERVO   GPIO", "LF A/B/G 25/26/27", "RF A/B/G 16/18/17", "LH A/B/G 13/12/14", "RH A/B/G 4/2/15",
         "IMU AD0=GND 0x68", "INA219 0x40", "I2C SDA21 SCL22"]
 for k, r in enumerate(rows):
